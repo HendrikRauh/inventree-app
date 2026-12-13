@@ -4,6 +4,40 @@
   "@appTitle": {
     "description": "InvenTree application title string"
   },
+  "authFlowUnsupported": "The server requires an additional login step which is not supported by the app",
+  "@authFlowUnsupported": {},
+  "authSessionConflict": "A conflicting session existed on the server and has been cleared. Please try again.",
+  "@authSessionConflict": {},
+  "csrfTokenMissing": "Server did not provide a CSRF token",
+  "@csrfTokenMissing": {},
+  "insecureConnection": "Insecure Connection",
+  "@insecureConnection": {},
+  "insecureConnectionDetail": "This server does not use HTTPS. Your password and session are sent without encryption.",
+  "@insecureConnectionDetail": {},
+  "mfaCode": "Authentication Code",
+  "@mfaCode": {},
+  "mfaCodeEmpty": "Code cannot be empty",
+  "@mfaCodeEmpty": {},
+  "mfaEnterCode": "Enter the code from your authenticator app",
+  "@mfaEnterCode": {},
+  "mfaEnterRecoveryCode": "Enter one of your recovery codes",
+  "@mfaEnterRecoveryCode": {},
+  "mfaRecoveryCode": "Recovery Code",
+  "@mfaRecoveryCode": {},
+  "mfaRegistrationRequired": "Multi-Factor Authentication Required",
+  "@mfaRegistrationRequired": {},
+  "mfaRegistrationRequiredDetail": "This server requires multi-factor authentication. Set up an authenticator using the web interface, then login again.",
+  "@mfaRegistrationRequiredDetail": {},
+  "mfaTitle": "Multi-Factor Authentication",
+  "@mfaTitle": {},
+  "mfaTrustDevice": "Trust this device",
+  "@mfaTrustDevice": {},
+  "mfaTrustDeviceDetail": "Skip multi-factor authentication on this device for a period of time",
+  "@mfaTrustDeviceDetail": {},
+  "mfaUnsupported": "None of the multi-factor authentication methods for this account are supported by the app. Login using the web interface instead.",
+  "@mfaUnsupported": {},
+  "mfaUseRecoveryCode": "Use a recovery code",
+  "@mfaUseRecoveryCode": {},
   "ok": "ΟΚ",
   "@ok": {
     "description": "OK"
@@ -40,6 +74,8 @@
   "@allocateAuto": {},
   "allocateAutoDetail": "Automatically allocate required stock items to this order",
   "@allocateAutoDetail": {},
+  "allocateAutoInProgress": "Auto-allocate task in progress",
+  "@allocateAutoInProgress": {},
   "allocateStock": "Κατανομή Αποθέματος",
   "@allocateStock": {},
   "allocated": "Κατανεμημένο",
@@ -136,6 +172,28 @@
   "@barcodeScanInItems": {},
   "barcodeScanLocation": "Σάρωση τοποθεσίας αποθέματος",
   "@barcodeScanLocation": {},
+  "barcodeScanLog": "Barcode Scan Log",
+  "@barcodeScanLog": {},
+  "barcodeScanLast": "Last Scan",
+  "@barcodeScanLast": {},
+  "barcodeScanLogClear": "Clear scan log",
+  "@barcodeScanLogClear": {},
+  "barcodeScanLogClearDetail": "Remove all entries from the barcode scan log?",
+  "@barcodeScanLogClearDetail": {},
+  "barcodeScanLogEmpty": "No barcodes scanned",
+  "@barcodeScanLogEmpty": {},
+  "barcodeScanContext": "Context",
+  "@barcodeScanContext": {},
+  "barcodeScanData": "Barcode Data",
+  "@barcodeScanData": {},
+  "barcodeScanFailed": "Failed",
+  "@barcodeScanFailed": {},
+  "barcodeScanSuccess": "Success",
+  "@barcodeScanSuccess": {},
+  "barcodeScanNoResponse": "No response received from server",
+  "@barcodeScanNoResponse": {},
+  "barcodeScanResponse": "Server Response",
+  "@barcodeScanResponse": {},
   "barcodeScanSingle": "Λειτουργία Μονής Σάρωσης",
   "@barcodeScanSingle": {},
   "barcodeScanSingleDetail": "Παύση του σαρωτή μετά από κάθε σάρωση",
@@ -310,6 +368,10 @@
   "@destination": {},
   "destroyed": "Καταστράφηκε",
   "@destroyed": {},
+  "copiedToClipboard": "Copied to clipboard",
+  "@copiedToClipboard": {},
+  "copyToClipboard": "Copy",
+  "@copyToClipboard": {},
   "details": "Λεπτομέρειες",
   "@details": {
     "description": "details"
@@ -444,6 +506,8 @@
   "@history": {
     "description": "history"
   },
+  "historyDetail": "Display change history (audit log) information",
+  "@historyDetail": {},
   "hold": "Hold",
   "@hold": {},
   "holdOrder": "Hold Order",
@@ -756,12 +820,6 @@
   "@path": {},
   "pending": "Σε αναμονή",
   "@pending": {},
-  "issued": "Issued",
-  "@issued": {},
-  "cancelled": "Cancelled",
-  "@cancelled": {},
-  "onHold": "On Hold",
-  "@onHold": {},
   "permissionAccountDenied": "Ο λογαριασμός σας δεν έχει τα απαραίτητα δικαιώματα για αυτή την ενέργεια",
   "@permissionAccountDenied": {},
   "permissionRequired": "Απαιτούνται Δικαιώματα",
@@ -784,6 +842,12 @@
   "@printLabelFailure": {},
   "printLabelSuccess": "Η ετικέτα στάλθηκε στον εκτυπωτή",
   "@printLabelSuccess": {},
+  "printLabelInProgress": "Label printing in progress",
+  "@printLabelInProgress": {},
+  "printLabelTimeout": "Label printing timed out",
+  "@printLabelTimeout": {},
+  "printLabelWorkerNotRunning": "Label printing timed out: the server's background worker is not running",
+  "@printLabelWorkerNotRunning": {},
   "profile": "Προφίλ",
   "@profile": {},
   "profileAdd": "Προσθήκη Προφίλ Διακομιστή",
@@ -1032,6 +1096,12 @@
   "@sessionExpired": {},
   "sessionExpiredDetail": "Your session has expired. Please sign in again.",
   "@sessionExpiredDetail": {},
+  "sessionRemoveFailed": "Logout Incomplete",
+  "@sessionRemoveFailed": {},
+  "sessionRemoveFailedDetail": "The stored login session could not be removed from this device. Please try to log out again.",
+  "@sessionRemoveFailedDetail": {},
+  "sessionSaveFailed": "Login succeeded, but the session could not be saved on this device. Please try again.",
+  "@sessionSaveFailed": {},
   "serverCertificateError": "Σφάλμα Πιστοποιητικού",
   "@serverCertificateError": {},
   "serverCertificateInvalid": "Το πιστοποιητικό HTTPS του διακομιστή δεν είναι έγκυρο",
@@ -1128,6 +1198,14 @@
   "@stockItems": {},
   "stockItemCreate": "Νέο Αντικείμενο Αποθέματος",
   "@stockItemCreate": {},
+  "stockItemsCreated": "{count} stock items created",
+  "@stockItemsCreated": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "stockItemCreateDetail": "Δημιουργία νέου αντικειμένου αποθέματος σε αυτή την τοποθεσία",
   "@stockItemCreateDetail": {},
   "stockItemDelete": "Διαγραφή Αντικειμένου Αποθέματος",
@@ -1138,10 +1216,6 @@
   "@stockItemDeleteFailure": {},
   "stockItemDeleteSuccess": "Το αντικείμενο αποθέματος διαγράφηκε",
   "@stockItemDeleteSuccess": {},
-  "stockItemHistory": "Ιστορικό Αποθέματος",
-  "@stockItemHistory": {},
-  "stockItemHistoryDetail": "Εμφάνιση ιστορικών πληροφοριών παρακολούθησης αποθέματος",
-  "@stockItemHistoryDetail": {},
   "stockItemTransferred": "Το αντικείμενο αποθέματος μεταφέρθηκε",
   "@stockItemTransferred": {},
   "stockItemUpdated": "Το αντικείμενο αποθέματος ενημερώθηκε",
@@ -1238,12 +1312,6 @@
   },
   "toggleTorch": "Εναλλαγή Φακού",
   "@toggleTorch": {},
-  "tokenError": "Σφάλμα Διακριτικού",
-  "@tokenError": {},
-  "tokenMissing": "Λείπει Διακριτικό",
-  "@tokenMissing": {},
-  "tokenMissingFromResponse": "Το διακριτικό πρόσβασης λείπει από την απόκριση",
-  "@tokenMissingFromResponse": {},
   "totalPrice": "Συνολική Τιμή",
   "@totalPrice": {},
   "trackingNumber": "Αριθμός Παρακολούθησης",
@@ -1294,8 +1362,6 @@
   "@unitPrice": {},
   "units": "Μονάδες",
   "@units": {},
-  "unknown": "Unknown",
-  "@unknown": {},
   "unknownResponse": "Άγνωστη Απόκριση",
   "@unknownResponse": {},
   "upload": "Μεταφόρτωση",
@@ -1365,5 +1431,59 @@
   "currency": "Νόμισμα",
   "@currency": {},
   "priceBreaks": "Τμήματα Τιμής",
-  "@priceBreaks": {}
+  "@priceBreaks": {},
+  "appBuild": "Build",
+  "@appBuild": {
+    "description": "Application build number label (e.g. 1.2.3 - Build 45)"
+  },
+  "locationUnknown": "Unknown Location",
+  "@locationUnknown": {},
+  "partDetailMissing": "Missing part detail",
+  "@partDetailMissing": {},
+  "quantityExceedsMax": "Quantity must not exceed {max}",
+  "@quantityExceedsMax": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "reset": "Reset",
+  "@reset": {},
+  "serialNumberShort": "SN {serial}",
+  "@serialNumberShort": {
+    "description": "Abbreviated serial number",
+    "placeholders": {
+      "serial": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierPartMissing": "Supplier part not defined",
+  "@supplierPartMissing": {},
+  "unsupportedFieldType": "Unsupported field type: '{type}' for field '{field}'",
+  "@unsupportedFieldType": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "unsupportedModel": "Unsupported model",
+  "@unsupportedModel": {},
+  "unsupportedModelDetail": "Rendering not supported for model '{model}'",
+  "@unsupportedModelDetail": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "zoomIn": "Zoom In",
+  "@zoomIn": {},
+  "zoomOut": "Zoom Out",
+  "@zoomOut": {}
 }
