@@ -6,6 +6,57 @@
     "description": "InvenTree application title string"
   },
 
+  "authFlowUnsupported": "The server requires an additional login step which is not supported by the app",
+  "@authFlowUnsupported": {},
+
+  "authSessionConflict": "A conflicting session existed on the server and has been cleared. Please try again.",
+  "@authSessionConflict": {},
+
+  "csrfTokenMissing": "Server did not provide a CSRF token",
+  "@csrfTokenMissing": {},
+
+  "insecureConnection": "Insecure Connection",
+  "@insecureConnection": {},
+
+  "insecureConnectionDetail": "This server does not use HTTPS. Your password and session are sent without encryption.",
+  "@insecureConnectionDetail": {},
+
+  "mfaCode": "Authentication Code",
+  "@mfaCode": {},
+
+  "mfaCodeEmpty": "Code cannot be empty",
+  "@mfaCodeEmpty": {},
+
+  "mfaEnterCode": "Enter the code from your authenticator app",
+  "@mfaEnterCode": {},
+
+  "mfaEnterRecoveryCode": "Enter one of your recovery codes",
+  "@mfaEnterRecoveryCode": {},
+
+  "mfaRecoveryCode": "Recovery Code",
+  "@mfaRecoveryCode": {},
+
+  "mfaRegistrationRequired": "Multi-Factor Authentication Required",
+  "@mfaRegistrationRequired": {},
+
+  "mfaRegistrationRequiredDetail": "This server requires multi-factor authentication. Set up an authenticator using the web interface, then login again.",
+  "@mfaRegistrationRequiredDetail": {},
+
+  "mfaTitle": "Multi-Factor Authentication",
+  "@mfaTitle": {},
+
+  "mfaTrustDevice": "Trust this device",
+  "@mfaTrustDevice": {},
+
+  "mfaTrustDeviceDetail": "Skip multi-factor authentication on this device for a period of time",
+  "@mfaTrustDeviceDetail": {},
+
+  "mfaUnsupported": "None of the multi-factor authentication methods for this account are supported by the app. Login using the web interface instead.",
+  "@mfaUnsupported": {},
+
+  "mfaUseRecoveryCode": "Use a recovery code",
+  "@mfaUseRecoveryCode": {},
+
   "ok": "OK",
   "@ok": {
     "description": "OK"
@@ -55,6 +106,9 @@
 
   "allocateAutoDetail": "Automatically allocate required stock items to this order",
   "@allocateAutoDetail": {},
+
+  "allocateAutoInProgress": "Auto-allocate task in progress",
+  "@allocateAutoInProgress": {},
 
   "allocateStock": "Allocate Stock",
   "@allocateStock": {},
@@ -204,6 +258,39 @@
 
   "barcodeScanLocation": "Scan stock location",
   "@barcodeScanLocation": {},
+
+  "barcodeScanLog": "Barcode Scan Log",
+  "@barcodeScanLog": {},
+
+  "barcodeScanLast": "Last Scan",
+  "@barcodeScanLast": {},
+
+  "barcodeScanLogClear": "Clear scan log",
+  "@barcodeScanLogClear": {},
+
+  "barcodeScanLogClearDetail": "Remove all entries from the barcode scan log?",
+  "@barcodeScanLogClearDetail": {},
+
+  "barcodeScanLogEmpty": "No barcodes scanned",
+  "@barcodeScanLogEmpty": {},
+
+  "barcodeScanContext": "Context",
+  "@barcodeScanContext": {},
+
+  "barcodeScanData": "Barcode Data",
+  "@barcodeScanData": {},
+
+  "barcodeScanFailed": "Failed",
+  "@barcodeScanFailed": {},
+
+  "barcodeScanSuccess": "Success",
+  "@barcodeScanSuccess": {},
+
+  "barcodeScanNoResponse": "No response received from server",
+  "@barcodeScanNoResponse": {},
+
+  "barcodeScanResponse": "Server Response",
+  "@barcodeScanResponse": {},
 
   "barcodeScanSingle": "Single Scan Mode",
   "@barcodeScanSingle": {},
@@ -463,6 +550,12 @@
   "destroyed": "Destroyed",
   "@destroyed": {},
 
+  "copiedToClipboard": "Copied to clipboard",
+  "@copiedToClipboard": {},
+
+  "copyToClipboard": "Copy",
+  "@copyToClipboard": {},
+
   "details": "Details",
   "@details": {
     "description": "details"
@@ -661,6 +754,9 @@
   "@history": {
     "description": "history"
   },
+
+  "historyDetail": "Display change history (audit log) information",
+  "@historyDetail": {},
 
   "hold": "Hold",
   "@hold": {},
@@ -1133,15 +1229,6 @@
   "pending": "Pending",
   "@pending": {},
 
-  "issued": "Issued",
-  "@issued": {},
-
-  "cancelled": "Cancelled",
-  "@cancelled": {},
-
-  "onHold": "On Hold",
-  "@onHold": {},
-
   "permissionAccountDenied": "Your account does not have the required permissions to perform this action",
   "@permissionAccountDenied": {},
 
@@ -1174,6 +1261,15 @@
 
   "printLabelSuccess": "Label sent to printer",
   "@printLabelSuccess": {},
+
+  "printLabelInProgress": "Label printing in progress",
+  "@printLabelInProgress": {},
+
+  "printLabelTimeout": "Label printing timed out",
+  "@printLabelTimeout": {},
+
+  "printLabelWorkerNotRunning": "Label printing timed out: the server's background worker is not running",
+  "@printLabelWorkerNotRunning": {},
 
   "profile": "Profile",
   "@profile": {},
@@ -1541,6 +1637,15 @@
   "sessionExpiredDetail": "Your session has expired. Please sign in again.",
   "@sessionExpiredDetail": {},
 
+  "sessionRemoveFailed": "Logout Incomplete",
+  "@sessionRemoveFailed": {},
+
+  "sessionRemoveFailedDetail": "The stored login session could not be removed from this device. Please try to log out again.",
+  "@sessionRemoveFailedDetail": {},
+
+  "sessionSaveFailed": "Login succeeded, but the session could not be saved on this device. Please try again.",
+  "@sessionSaveFailed": {},
+
   "serverCertificateError": "Cerficate Error",
   "@serverCertificateError": {},
 
@@ -1683,6 +1788,15 @@
   "stockItemCreate": "New Stock Item",
   "@stockItemCreate": {},
 
+  "stockItemsCreated": "{count} stock items created",
+  "@stockItemsCreated": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+
   "stockItemCreateDetail": "Create new stock item in this location",
   "@stockItemCreateDetail": {},
 
@@ -1697,12 +1811,6 @@
 
   "stockItemDeleteSuccess": "Stock item deleted",
   "@stockItemDeleteSuccess": {},
-
-  "stockItemHistory": "Stock History",
-  "@stockItemHistory": {},
-
-  "stockItemHistoryDetail": "Display historical stock tracking information",
-  "@stockItemHistoryDetail": {},
 
   "stockItemTransferred": "Stock item transferred",
   "@stockItemTransferred": {},
@@ -1793,6 +1901,15 @@
   "switchCamera": "Switch Camera",
   "@switchCamera": {},
 
+  "scanModeLinear": "Linear barcode mode",
+  "@scanModeLinear": {},
+
+  "scanModeLinearDetail": "Use a narrow scan area for linear barcodes in the camera scanner",
+  "@scanModeLinearDetail": {},
+
+  "scanModeSquare": "QR / 2D code mode",
+  "@scanModeSquare": {},
+
   "system": "System",
   "@system": {},
 
@@ -1850,15 +1967,6 @@
 
   "tokenEmpty": "Token cannot be empty",
   "@tokenEmpty": {},
-
-  "tokenError": "Token Error",
-  "@tokenError": {},
-
-  "tokenMissing": "Missing Token",
-  "@tokenMissing": {},
-
-  "tokenMissingFromResponse": "Access token missing from response",
-  "@tokenMissingFromResponse": {},
 
   "totalPrice": "Total Price",
   "@totalPrice": {},
@@ -1932,9 +2040,6 @@
 
   "units": "Units",
   "@units": {},
-
-  "unknown": "Unknown",
-  "@unknown": {},
 
   "unknownResponse": "Unknown Response",
   "@unknownResponse": {},
@@ -2041,5 +2146,71 @@
   "@currency": {},
 
   "priceBreaks": "Price Breaks",
-  "@priceBreaks": {}
+  "@priceBreaks": {},
+
+  "appBuild": "Build",
+  "@appBuild": {
+    "description": "Application build number label (e.g. 1.2.3 - Build 45)"
+  },
+
+  "locationUnknown": "Unknown Location",
+  "@locationUnknown": {},
+
+  "partDetailMissing": "Missing part detail",
+  "@partDetailMissing": {},
+
+  "quantityExceedsMax": "Quantity must not exceed {max}",
+  "@quantityExceedsMax": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+
+  "reset": "Reset",
+  "@reset": {},
+
+  "serialNumberShort": "SN {serial}",
+  "@serialNumberShort": {
+    "description": "Abbreviated serial number",
+    "placeholders": {
+      "serial": {
+        "type": "String"
+      }
+    }
+  },
+
+  "supplierPartMissing": "Supplier part not defined",
+  "@supplierPartMissing": {},
+
+  "unsupportedFieldType": "Unsupported field type: '{type}' for field '{field}'",
+  "@unsupportedFieldType": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+
+  "unsupportedModel": "Unsupported model",
+  "@unsupportedModel": {},
+
+  "unsupportedModelDetail": "Rendering not supported for model '{model}'",
+  "@unsupportedModelDetail": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+
+  "zoomIn": "Zoom In",
+  "@zoomIn": {},
+
+  "zoomOut": "Zoom Out",
+  "@zoomOut": {}
 }

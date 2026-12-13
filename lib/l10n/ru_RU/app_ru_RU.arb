@@ -4,6 +4,40 @@
   "@appTitle": {
     "description": "InvenTree application title string"
   },
+  "authFlowUnsupported": "The server requires an additional login step which is not supported by the app",
+  "@authFlowUnsupported": {},
+  "authSessionConflict": "A conflicting session existed on the server and has been cleared. Please try again.",
+  "@authSessionConflict": {},
+  "csrfTokenMissing": "Server did not provide a CSRF token",
+  "@csrfTokenMissing": {},
+  "insecureConnection": "Insecure Connection",
+  "@insecureConnection": {},
+  "insecureConnectionDetail": "This server does not use HTTPS. Your password and session are sent without encryption.",
+  "@insecureConnectionDetail": {},
+  "mfaCode": "Authentication Code",
+  "@mfaCode": {},
+  "mfaCodeEmpty": "Code cannot be empty",
+  "@mfaCodeEmpty": {},
+  "mfaEnterCode": "Enter the code from your authenticator app",
+  "@mfaEnterCode": {},
+  "mfaEnterRecoveryCode": "Enter one of your recovery codes",
+  "@mfaEnterRecoveryCode": {},
+  "mfaRecoveryCode": "Recovery Code",
+  "@mfaRecoveryCode": {},
+  "mfaRegistrationRequired": "Multi-Factor Authentication Required",
+  "@mfaRegistrationRequired": {},
+  "mfaRegistrationRequiredDetail": "This server requires multi-factor authentication. Set up an authenticator using the web interface, then login again.",
+  "@mfaRegistrationRequiredDetail": {},
+  "mfaTitle": "Multi-Factor Authentication",
+  "@mfaTitle": {},
+  "mfaTrustDevice": "Trust this device",
+  "@mfaTrustDevice": {},
+  "mfaTrustDeviceDetail": "Skip multi-factor authentication on this device for a period of time",
+  "@mfaTrustDeviceDetail": {},
+  "mfaUnsupported": "None of the multi-factor authentication methods for this account are supported by the app. Login using the web interface instead.",
+  "@mfaUnsupported": {},
+  "mfaUseRecoveryCode": "Use a recovery code",
+  "@mfaUseRecoveryCode": {},
   "ok": "ОК",
   "@ok": {
     "description": "OK"
@@ -40,6 +74,8 @@
   "@allocateAuto": {},
   "allocateAutoDetail": "Автоматически зарезервировать необходимые складские позиции для этого заказа",
   "@allocateAutoDetail": {},
+  "allocateAutoInProgress": "Auto-allocate task in progress",
+  "@allocateAutoInProgress": {},
   "allocateStock": "Выделить запас",
   "@allocateStock": {},
   "allocated": "Выделено",
@@ -136,6 +172,28 @@
   "@barcodeScanInItems": {},
   "barcodeScanLocation": "Сканировать местоположение склада",
   "@barcodeScanLocation": {},
+  "barcodeScanLog": "Barcode Scan Log",
+  "@barcodeScanLog": {},
+  "barcodeScanLast": "Last Scan",
+  "@barcodeScanLast": {},
+  "barcodeScanLogClear": "Clear scan log",
+  "@barcodeScanLogClear": {},
+  "barcodeScanLogClearDetail": "Remove all entries from the barcode scan log?",
+  "@barcodeScanLogClearDetail": {},
+  "barcodeScanLogEmpty": "No barcodes scanned",
+  "@barcodeScanLogEmpty": {},
+  "barcodeScanContext": "Context",
+  "@barcodeScanContext": {},
+  "barcodeScanData": "Barcode Data",
+  "@barcodeScanData": {},
+  "barcodeScanFailed": "Failed",
+  "@barcodeScanFailed": {},
+  "barcodeScanSuccess": "Success",
+  "@barcodeScanSuccess": {},
+  "barcodeScanNoResponse": "No response received from server",
+  "@barcodeScanNoResponse": {},
+  "barcodeScanResponse": "Server Response",
+  "@barcodeScanResponse": {},
   "barcodeScanSingle": "Режим одиночного сканирования",
   "@barcodeScanSingle": {},
   "barcodeScanSingleDetail": "Приостановить сканер штрих-кода после каждого сканирования",
@@ -310,6 +368,10 @@
   "@destination": {},
   "destroyed": "Разрушено",
   "@destroyed": {},
+  "copiedToClipboard": "Copied to clipboard",
+  "@copiedToClipboard": {},
+  "copyToClipboard": "Copy",
+  "@copyToClipboard": {},
   "details": "Подробности",
   "@details": {
     "description": "details"
@@ -444,6 +506,8 @@
   "@history": {
     "description": "history"
   },
+  "historyDetail": "Display change history (audit log) information",
+  "@historyDetail": {},
   "hold": "Приостановить",
   "@hold": {},
   "holdOrder": "Приостановить заказ",
@@ -756,12 +820,6 @@
   "@path": {},
   "pending": "В обработке",
   "@pending": {},
-  "issued": "Issued",
-  "@issued": {},
-  "cancelled": "Cancelled",
-  "@cancelled": {},
-  "onHold": "On Hold",
-  "@onHold": {},
   "permissionAccountDenied": "Ваш аккаунт не имеет разрешения на выполнение этого действия",
   "@permissionAccountDenied": {},
   "permissionRequired": "Требуется разрешение",
@@ -784,6 +842,12 @@
   "@printLabelFailure": {},
   "printLabelSuccess": "Этикетка отправлена на печать",
   "@printLabelSuccess": {},
+  "printLabelInProgress": "Label printing in progress",
+  "@printLabelInProgress": {},
+  "printLabelTimeout": "Label printing timed out",
+  "@printLabelTimeout": {},
+  "printLabelWorkerNotRunning": "Label printing timed out: the server's background worker is not running",
+  "@printLabelWorkerNotRunning": {},
   "profile": "Профиль",
   "@profile": {},
   "profileAdd": "Добавить профиль сервера",
@@ -1032,6 +1096,12 @@
   "@sessionExpired": {},
   "sessionExpiredDetail": "Срок действия сеанса истёк. Войдите снова.",
   "@sessionExpiredDetail": {},
+  "sessionRemoveFailed": "Logout Incomplete",
+  "@sessionRemoveFailed": {},
+  "sessionRemoveFailedDetail": "The stored login session could not be removed from this device. Please try to log out again.",
+  "@sessionRemoveFailedDetail": {},
+  "sessionSaveFailed": "Login succeeded, but the session could not be saved on this device. Please try again.",
+  "@sessionSaveFailed": {},
   "serverCertificateError": "Ошибка сертификата",
   "@serverCertificateError": {},
   "serverCertificateInvalid": "HTTPS сертификат сервера недействителен",
@@ -1128,6 +1198,14 @@
   "@stockItems": {},
   "stockItemCreate": "Новая складская позиция",
   "@stockItemCreate": {},
+  "stockItemsCreated": "{count} stock items created",
+  "@stockItemsCreated": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "stockItemCreateDetail": "Создать новую складскую позицию в этом месте",
   "@stockItemCreateDetail": {},
   "stockItemDelete": "Удалить складскую позицию",
@@ -1138,10 +1216,6 @@
   "@stockItemDeleteFailure": {},
   "stockItemDeleteSuccess": "Складская позиция удалена",
   "@stockItemDeleteSuccess": {},
-  "stockItemHistory": "История запасов",
-  "@stockItemHistory": {},
-  "stockItemHistoryDetail": "Отображать историческую информацию о складском учете",
-  "@stockItemHistoryDetail": {},
   "stockItemTransferred": "Складская позиция перемещена",
   "@stockItemTransferred": {},
   "stockItemUpdated": "Складская позиция устарела",
@@ -1238,12 +1312,6 @@
   },
   "toggleTorch": "Фонарик",
   "@toggleTorch": {},
-  "tokenError": "Ошибка токена",
-  "@tokenError": {},
-  "tokenMissing": "Отсутствует токен",
-  "@tokenMissing": {},
-  "tokenMissingFromResponse": "В ответе отсутствует токен доступа",
-  "@tokenMissingFromResponse": {},
   "totalPrice": "Общая стоимость",
   "@totalPrice": {},
   "trackingNumber": "Номер отслеживания",
@@ -1294,8 +1362,6 @@
   "@unitPrice": {},
   "units": "Единицы измерения",
   "@units": {},
-  "unknown": "Unknown",
-  "@unknown": {},
   "unknownResponse": "Неизвестный ответ",
   "@unknownResponse": {},
   "upload": "Загрузить",
@@ -1365,5 +1431,59 @@
   "currency": "Валюта",
   "@currency": {},
   "priceBreaks": "Разбивка по ценам",
-  "@priceBreaks": {}
+  "@priceBreaks": {},
+  "appBuild": "Build",
+  "@appBuild": {
+    "description": "Application build number label (e.g. 1.2.3 - Build 45)"
+  },
+  "locationUnknown": "Unknown Location",
+  "@locationUnknown": {},
+  "partDetailMissing": "Missing part detail",
+  "@partDetailMissing": {},
+  "quantityExceedsMax": "Quantity must not exceed {max}",
+  "@quantityExceedsMax": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "reset": "Reset",
+  "@reset": {},
+  "serialNumberShort": "SN {serial}",
+  "@serialNumberShort": {
+    "description": "Abbreviated serial number",
+    "placeholders": {
+      "serial": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierPartMissing": "Supplier part not defined",
+  "@supplierPartMissing": {},
+  "unsupportedFieldType": "Unsupported field type: '{type}' for field '{field}'",
+  "@unsupportedFieldType": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "unsupportedModel": "Unsupported model",
+  "@unsupportedModel": {},
+  "unsupportedModelDetail": "Rendering not supported for model '{model}'",
+  "@unsupportedModelDetail": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "zoomIn": "Zoom In",
+  "@zoomIn": {},
+  "zoomOut": "Zoom Out",
+  "@zoomOut": {}
 }
