@@ -30,7 +30,7 @@ String _env(String name, String fallback) =>
 
 final String authServer = _env(
   "INVENTREE_TEST_SERVER",
-  "http://127.0.0.1:8000/",
+  "http://localhost:8000/",
 );
 
 final String basicUsername = _env("INVENTREE_TEST_USERNAME", "allaccess");
