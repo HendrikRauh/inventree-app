@@ -75,13 +75,19 @@
           '';
           postInstall = (old.postInstall or "") + ''
             echo -n "" > $out/bin/cache/engine.realm
+
+            # `flutter test` executes these engine artifacts directly, but
+            # Nix installs them without the executable bit.
+            find $out/bin/cache/artifacts/engine -type f \
+              \( -name flutter_tester -o -name font-subset \) \
+              -exec chmod +x {} +
           '';
         });
 
         linuxOptionals = with pkgs; [
           gtk3
           glib
-          pcre
+          pcre2
           libepoxy
           libxkbcommon
           dbus
@@ -143,9 +149,15 @@
             # devShell bash, and without --update it will not repair that path
             # once a nixpkgs bump + GC removes it -- which breaks
             # `flutter build` with "No such file or directory".
-          '';
 
-          LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath (with pkgs; linuxOptionals);
+            # Do not export LD_LIBRARY_PATH: Flutter is pinned to an older
+            # nixpkgs (and glibc) than the rest of the shell. Libraries built
+            # against the newer glibc make `flutter test` fail with
+            # "GLIBC_2.43 not found" in flutter_tester. Flutter finds its own
+            # runtime libraries via RPATH, and the Linux toolchain is provided
+            # by buildInputs above.
+            unset LD_LIBRARY_PATH
+          '';
         };
       }
     );
