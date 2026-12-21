@@ -1,0 +1,143 @@
+# Build both debug and release APKs and attach them to a Forgejo release.
+#
+# Required repository secrets:
+#   ANDROID_KEYSTORE_B64   base64 of the release .jks keystore
+#   ANDROID_KEY_ALIAS      key alias inside the keystore
+#   ANDROID_STORE_PASSWORD keystore password
+#   ANDROID_KEY_PASSWORD   key password
+#
+# The automatic FORGEJO_TOKEN is used for the API calls; it already has
+# write access to this repository. GitHub workflows are left untouched.
+
+name: Release Android APKs
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing tag to release, e.g. v1.1.0'
+        required: true
+        type: string
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  release:
+    runs-on: docker
+    timeout-minutes: 60
+    container:
+      image: docker.io/nixos/nix:2.32.8
+    env:
+      # No Node in this image, so checkout is done with curl/tar below.
+      INPUT_TAG: ${{ inputs.tag }}
+      NIX_CONFIG: |
+        extra-experimental-features = nix-command flakes
+
+    steps:
+      - name: Checkout tagged source
+        run: |
+          set -euo pipefail
+          tag="${INPUT_TAG:-${GITHUB_REF_NAME:-}}"
+          [ -n "$tag" ] || { echo "No tag: push a v* tag or set the tag input" >&2; exit 1; }
+          token="${FORGEJO_TOKEN:-${GITHUB_TOKEN:-}}"
+          [ -n "$token" ] || { echo "Forgejo token is unavailable" >&2; exit 1; }
+          curl -fsSL \
+            -H "Authorization: token ${token}" \
+            "${GITHUB_SERVER_URL%/}/${GITHUB_REPOSITORY}/archive/${tag}.tar.gz" \
+            -o /tmp/source.tar.gz
+          tar -xzf /tmp/source.tar.gz --strip-components=1
+          rm -f /tmp/source.tar.gz
+          echo "Checked out ${tag}"
+
+      - name: Build and publish APKs
+        env:
+          ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          cat > /tmp/release.sh <<'EOS'
+          set -euo pipefail
+
+          TAG="${INPUT_TAG:-${GITHUB_REF_NAME:-}}"
+          : "${TAG:?No tag available}"
+          token="${FORGEJO_TOKEN:-${GITHUB_TOKEN:-}}"
+          : "${token:?Forgejo token is unavailable}"
+          api="${GITHUB_SERVER_URL%/}/api/v1/repos/${GITHUB_REPOSITORY}"
+          auth=(-H "Authorization: token ${token}")
+
+          # Generated translation files are not committed, same as in CI.
+          (cd lib/l10n && python3 collect_translations.py)
+
+          # Materialize the signing config from secrets; never print values.
+          : "${ANDROID_KEYSTORE_B64:?ANDROID_KEYSTORE_B64 is missing}"
+          : "${ANDROID_KEY_ALIAS:?ANDROID_KEY_ALIAS is missing}"
+          : "${ANDROID_STORE_PASSWORD:?ANDROID_STORE_PASSWORD is missing}"
+          : "${ANDROID_KEY_PASSWORD:?ANDROID_KEY_PASSWORD is missing}"
+          printf '%s' "$ANDROID_KEYSTORE_B64" | base64 -d > android/upload-keystore.jks
+          {
+            printf 'storePassword=%s\n' "$ANDROID_STORE_PASSWORD"
+            printf 'keyPassword=%s\n' "$ANDROID_KEY_PASSWORD"
+            printf 'keyAlias=%s\n' "$ANDROID_KEY_ALIAS"
+            printf 'storeFile=../upload-keystore.jks\n'
+          } > android/key.properties
+
+          flutter pub get
+          flutter build apk --debug --no-tree-shake-icons
+          flutter build apk --release --no-tree-shake-icons
+
+          debug_apk="build/app/outputs/flutter-apk/app-debug.apk"
+          release_apk="build/app/outputs/flutter-apk/app-release.apk"
+          for apk in "$debug_apk" "$release_apk"; do
+            [ -f "$apk" ] || { echo "Build output missing: $apk" >&2; exit 1; }
+          done
+
+          # Reuse the release if it already exists (manual re-runs), else create it.
+          if release_json="$(curl -fsS "${auth[@]}" "${api}/releases/tags/${TAG}" 2>/dev/null)"; then
+            echo "Using existing release ${TAG}"
+          else
+            payload="$(jq -nc \
+              --arg tag "$TAG" \
+              --arg sha "$GITHUB_SHA" \
+              '{tag_name: $tag, name: $tag, target_commitish: $sha, body: "Automated debug and release APK builds.", draft: false, prerelease: false}')"
+            release_json="$(curl -fsS -X POST "${auth[@]}" \
+              -H 'Content-Type: application/json' \
+              -d "$payload" "${api}/releases")"
+            echo "Created release ${TAG}"
+          fi
+
+          release_id="$(printf '%s' "$release_json" | jq -r '.id')"
+          [ -n "$release_id" ] && [ "$release_id" != null ] || {
+            echo "Could not determine release id" >&2
+            exit 1
+          }
+
+          upload() {
+            local file="$1" name="$2" existing encoded
+            existing="$(curl -fsS "${auth[@]}" "${api}/releases/${release_id}/assets" \
+              | jq -r --arg n "$name" '.[] | select(.name == $n) | .id' || true)"
+            for id in $existing; do
+              curl -fsS -X DELETE "${auth[@]}" \
+                "${api}/releases/${release_id}/assets/${id}" >/dev/null
+            done
+            encoded="$(printf '%s' "$name" | jq -sRr @uri)"
+            curl -fsS -X POST "${auth[@]}" \
+              -F "attachment=@${file}" \
+              "${api}/releases/${release_id}/assets?name=${encoded}" >/dev/null
+            echo "Uploaded ${name}"
+          }
+
+          upload "$debug_apk" "inventree-${TAG}-debug.apk"
+          upload "$release_apk" "inventree-${TAG}-release.apk"
+          EOS
+          nix develop --accept-flake-config --command bash -eu -o pipefail /tmp/release.sh
