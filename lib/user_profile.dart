@@ -1,6 +1,7 @@
 import "package:flutter_secure_storage/flutter_secure_storage.dart";
 import "package:sembast/sembast.dart";
 
+import "package:inventree/auth/session_store.dart";
 import "package:inventree/helpers.dart";
 import "package:inventree/preferences.dart";
 
@@ -9,6 +10,7 @@ class UserProfile {
     this.key,
     this.name = "",
     this.server = "",
+    this.username = "",
     this.token = "",
     this.selected = false,
     this.trustedCertificate = false,
@@ -22,15 +24,13 @@ class UserProfile {
     key: key,
     name: (json["name"] ?? "") as String,
     server: (json["server"] ?? "") as String,
-    // Legacy field - profiles saved before the token moved to secure storage
-    // may still have it here. UserProfileDBManager migrates this on read.
+    username: (json["username"] ?? "") as String,
+    // Older versions stored the token in plaintext in the profile record.
+    // It is migrated to secure storage when the profile is loaded.
     token: (json["token"] ?? "") as String,
     selected: isSelected,
     trustedCertificate: (json["trustedCertificate"] ?? false) as bool,
   );
-
-  // Return true if this profile has a token
-  bool get hasToken => token.isNotEmpty;
 
   // ID of the profile
   int? key;
@@ -41,9 +41,24 @@ class UserProfile {
   // Base address of the InvenTree server
   String server = "";
 
-  // API token - held in memory only; persisted separately in secure storage
-  // (see UserProfileDBManager), never written to the plain profile record
+  // Username (or email) used for the last successful login - pre-fills the login form.
+  // Kept on logout. The password is never stored
+  String username = "";
+
+  // Does this profile have a stored session (populated from secure storage
+  // by UserProfileDBManager). The session itself is never held on the profile
+  bool hasSession = false;
+
+  // API token for this profile (populated from secure storage by
+  // UserProfileDBManager when the profile is loaded). Never written to the
+  // profile record - only to secure storage.
   String token = "";
+
+  // Does this profile have an API token available?
+  bool get hasToken => token.isNotEmpty;
+
+  // Is this profile authenticated (using a session or an API token)?
+  bool get hasCredentials => hasSession || hasToken;
 
   bool selected = false;
 
@@ -57,6 +72,7 @@ class UserProfile {
   Map<String, dynamic> toJson() => {
     "name": name,
     "server": server,
+    "username": username,
     "trustedCertificate": trustedCertificate,
   };
 
@@ -72,54 +88,276 @@ class UserProfile {
 class UserProfileDBManager {
   final store = StoreRef("profiles");
 
-  static const _secureStorage = FlutterSecureStorage();
+  // Session cookies are only accessible on this device (not synced or restored to another device):
+  // - iOS: keychain item, "this device only" and not synchronizable
+  // - Android: AES-GCM, with the key wrapped by a non-exportable KeyStore key.
+  //   The storage files are excluded from backup (see res/xml/*_rules.xml)
+  static const _secureStorage = FlutterSecureStorage(
+    iOptions: IOSOptions(
+      accessibility: KeychainAccessibility.first_unlock_this_device,
+    ),
+  );
 
   Future<Database> get _db async => InvenTreePreferencesDB.instance.database;
+
+  // Key used to store a profile's session cookies in secure storage
+  String _sessionStorageKey(int key) => "profile_session_${key}";
 
   // Key used to store a profile's API token in secure storage
   String _tokenStorageKey(int key) => "profile_token_${key}";
 
   /*
-   * Persist (or clear) a profile's token in secure storage, keyed by its
-   * database record id. The token never lives in the plain Sembast record.
+   * Load the stored session cookies for the provided profile
    */
-  Future<void> _saveToken(int key, String token) async {
-    if (token.isEmpty) {
-      await _secureStorage.delete(key: _tokenStorageKey(key));
-    } else {
-      await _secureStorage.write(key: _tokenStorageKey(key), value: token);
-    }
-  }
-
-  /*
-   * Populate a profile's in-memory token from secure storage.
-   * If secure storage has nothing for this profile, but the (legacy)
-   * Sembast record still has a plaintext token from before this migration,
-   * adopt it once and move it into secure storage.
-   */
-  Future<UserProfile> _loadToken(UserProfile profile) async {
+  Future<SessionStore> loadSession(UserProfile profile) async {
     final int? key = profile.key;
 
     if (key == null) {
-      return profile;
+      return SessionStore(server: profile.server);
     }
 
-    final String? secureToken = await _secureStorage.read(
-      key: _tokenStorageKey(key),
-    );
+    String? data;
 
-    if (secureToken != null) {
-      profile.token = secureToken;
-    } else if (profile.token.isNotEmpty) {
-      // Legacy profile - migrate its plaintext token into secure storage,
-      // and strip it from the Sembast record now. Must use put() (full
-      // replace) rather than update() (merge), otherwise the stale legacy
-      // "token" field survives and gets re-migrated on every future read.
-      await _saveToken(key, profile.token);
-      await store.record(key).put(await _db, profile.toJson());
+    try {
+      data = await _secureStorage.read(key: _sessionStorageKey(key));
+    } catch (error) {
+      debug("loadSession() : Error reading secure storage - ${error}");
     }
 
+    final SessionStore session = SessionStore.fromJson(profile.server, data);
+
+    // Stored cookies belong to a different server address - remove them
+    if (session.rejected) {
+      debug(
+        "loadSession() : Stored session discarded - server address changed",
+      );
+      await clearSession(profile);
+    }
+
+    return session;
+  }
+
+  /*
+   * Persist the session cookies for the provided profile.
+   * The cookies are only ever stored in secure storage, never in the profile record.
+   */
+  Future<bool> saveSession(UserProfile profile, SessionStore session) async {
+    final int? key = profile.key;
+
+    // Profile is not stored - so there is nowhere to store the session
+    if (key == null) {
+      return false;
+    }
+
+    // Cookies being written - taken before the (asynchronous) write,
+    // in case the jar changes in the meantime
+    final snapshot = session.snapshot();
+
+    try {
+      if (session.isEmpty) {
+        await _secureStorage.delete(key: _sessionStorageKey(key));
+      } else {
+        await _secureStorage.write(
+          key: _sessionStorageKey(key),
+          value: session.toJson(),
+        );
+      }
+    } catch (error) {
+      debug("saveSession() : Error writing secure storage - ${error}");
+      return false;
+    }
+
+    session.markPersisted(snapshot);
+
+    return true;
+  }
+
+  /*
+   * Remove all stored session cookies for the provided profile.
+   * Returns false if the stored cookies could not be removed.
+   */
+  Future<bool> clearSession(UserProfile profile) async {
+    final int? key = profile.key;
+
+    if (key == null) {
+      return true;
+    }
+
+    try {
+      await _secureStorage.delete(key: _sessionStorageKey(key));
+    } catch (error) {
+      debug("clearSession() : Error writing secure storage - ${error}");
+      return false;
+    }
+
+    return true;
+  }
+
+  /*
+   * Load the stored API token for the provided profile.
+   *
+   * A token stored by an older version of the app in the profile record
+   * (plaintext, in the database) is migrated to secure storage, and removed
+   * from the profile record.
+   */
+  Future<String> loadToken(UserProfile profile) async {
+    final int? key = profile.key;
+
+    if (key == null) {
+      return profile.token;
+    }
+
+    String? token;
+
+    try {
+      token = await _secureStorage.read(key: _tokenStorageKey(key));
+    } catch (error) {
+      debug("loadToken() : Error reading secure storage - ${error}");
+    }
+
+    if (token != null && token.isNotEmpty) {
+      return token;
+    }
+
+    // No token in secure storage - migrate a legacy plaintext token (if any)
+    if (profile.token.isNotEmpty) {
+      debug("loadToken() : Migrating legacy token to secure storage");
+
+      if (await saveToken(profile, profile.token)) {
+        // Remove the plaintext token from the profile record
+        await updateProfile(profile);
+      }
+
+      return profile.token;
+    }
+
+    return "";
+  }
+
+  /*
+   * Persist the API token for the provided profile.
+   * The token is only ever stored in secure storage, never in the profile record.
+   */
+  Future<bool> saveToken(UserProfile profile, String token) async {
+    final int? key = profile.key;
+
+    // Profile is not stored - so there is nowhere to store the token
+    if (key == null) {
+      return false;
+    }
+
+    try {
+      if (token.isEmpty) {
+        await _secureStorage.delete(key: _tokenStorageKey(key));
+      } else {
+        await _secureStorage.write(key: _tokenStorageKey(key), value: token);
+      }
+    } catch (error) {
+      debug("saveToken() : Error writing secure storage - ${error}");
+      return false;
+    }
+
+    return true;
+  }
+
+  /*
+   * Remove any stored API token for the provided profile.
+   * Returns false if the stored token could not be removed.
+   */
+  Future<bool> clearToken(UserProfile profile) async {
+    final int? key = profile.key;
+
+    if (key == null) {
+      return true;
+    }
+
+    try {
+      await _secureStorage.delete(key: _tokenStorageKey(key));
+    } catch (error) {
+      debug("clearToken() : Error writing secure storage - ${error}");
+      return false;
+    }
+
+    return true;
+  }
+
+  /*
+   * Remove the session (and CSRF) cookies from storage for the provided profile.
+   * Other cookies (e.g. MFA "trusted device") are retained where possible.
+   *
+   * Returns false if a stored session may remain - the caller must not report
+   * the session as removed (e.g. on logout).
+   */
+  Future<bool> removeStoredSession(
+    UserProfile profile,
+    SessionStore session,
+  ) async {
+    session.clearAuthCookies();
+
+    if (await saveSession(profile, session)) {
+      return true;
+    }
+
+    // Could not update the stored cookies - remove them all instead
+    return clearSession(profile);
+  }
+
+  // Populate the stored credentials for the provided profile
+  Future<UserProfile> _loadSessionState(UserProfile profile) async {
+    profile.hasSession = (await loadSession(profile)).hasSession;
+    profile.token = await loadToken(profile);
     return profile;
+  }
+
+  /*
+   * Remove any secure storage entries which do not belong to an existing profile.
+   *
+   * Secure storage can outlive the profile database - e.g. iOS keychain items
+   * survive an app uninstall. Profile keys restart after a reinstall, so a new
+   * profile could otherwise inherit the credentials of an old (unrelated)
+   * profile.
+   * Must be called before any profiles are created on startup.
+   */
+  Future<void> removeOrphanedSessions() async {
+    final db = await _db;
+    final Set<int> profileKeys = (await store.findKeys(
+      db,
+    )).whereType<int>().toSet();
+
+    // Session and token entries - see _sessionStorageKey() / _tokenStorageKey()
+    final RegExp keyPattern = RegExp(r"^profile_(session|token)_(\d+)$");
+
+    List<String> names = [];
+
+    try {
+      names = (await _secureStorage.readAll()).keys.toList();
+    } catch (error) {
+      debug(
+        "removeOrphanedSessions() : Error accessing secure storage - ${error}",
+      );
+    }
+
+    for (final String name in names) {
+      final match = keyPattern.firstMatch(name);
+
+      if (match == null) {
+        continue;
+      }
+
+      // Retain credentials belonging to an existing profile
+      if (profileKeys.contains(int.tryParse(match.group(2)!))) {
+        continue;
+      }
+
+      // Each entry is removed separately, so one failure does not prevent the rest
+      try {
+        await _secureStorage.delete(key: name);
+      } catch (error) {
+        debug(
+          "removeOrphanedSessions() : Error writing secure storage - ${error}",
+        );
+      }
+    }
   }
 
   /*
@@ -164,9 +402,8 @@ class UserProfileDBManager {
     // Record the key
     profile.key = key;
 
-    if (key != null) {
-      await _saveToken(key, profile.token);
-    }
+    // Persist any API token in secure storage (never in the profile record)
+    await saveToken(profile, profile.token);
 
     return true;
   }
@@ -187,11 +424,12 @@ class UserProfileDBManager {
       return result;
     }
 
-    // put() (full replace) rather than update() (merge) - a legacy record's
-    // stale "token" field must not survive a write, or it will be
-    // re-migrated into secure storage on the next read (see _loadToken)
+    // put() (full replace) rather than update() (merge), so that any stale
+    // fields (e.g. a legacy "token") do not survive a write
     await store.record(profile.key).put(await _db, profile.toJson());
-    await _saveToken(profile.key!, profile.token);
+
+    // The API token is stored separately, in secure storage
+    await saveToken(profile, profile.token);
 
     return true;
   }
@@ -204,9 +442,8 @@ class UserProfileDBManager {
 
     await store.record(profile.key).delete(await _db);
 
-    if (profile.key != null) {
-      await _secureStorage.delete(key: _tokenStorageKey(profile.key!));
-    }
+    await clearSession(profile);
+    await clearToken(profile);
   }
 
   /*
@@ -230,7 +467,7 @@ class UserProfileDBManager {
           profiles[idx].key == selected,
         );
 
-        return _loadToken(profile);
+        return _loadSessionState(profile);
       }
     }
 
@@ -255,7 +492,7 @@ class UserProfileDBManager {
           profiles[idx].key == selected,
         );
 
-        profileList.add(await _loadToken(profile));
+        profileList.add(await _loadSessionState(profile));
       }
     }
 

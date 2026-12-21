@@ -4,6 +4,40 @@
   "@appTitle": {
     "description": "InvenTree application title string"
   },
+  "authFlowUnsupported": "The server requires an additional login step which is not supported by the app",
+  "@authFlowUnsupported": {},
+  "authSessionConflict": "A conflicting session existed on the server and has been cleared. Please try again.",
+  "@authSessionConflict": {},
+  "csrfTokenMissing": "Server did not provide a CSRF token",
+  "@csrfTokenMissing": {},
+  "insecureConnection": "Insecure Connection",
+  "@insecureConnection": {},
+  "insecureConnectionDetail": "This server does not use HTTPS. Your password and session are sent without encryption.",
+  "@insecureConnectionDetail": {},
+  "mfaCode": "Authentication Code",
+  "@mfaCode": {},
+  "mfaCodeEmpty": "Code cannot be empty",
+  "@mfaCodeEmpty": {},
+  "mfaEnterCode": "Enter the code from your authenticator app",
+  "@mfaEnterCode": {},
+  "mfaEnterRecoveryCode": "Enter one of your recovery codes",
+  "@mfaEnterRecoveryCode": {},
+  "mfaRecoveryCode": "Recovery Code",
+  "@mfaRecoveryCode": {},
+  "mfaRegistrationRequired": "Multi-Factor Authentication Required",
+  "@mfaRegistrationRequired": {},
+  "mfaRegistrationRequiredDetail": "This server requires multi-factor authentication. Set up an authenticator using the web interface, then login again.",
+  "@mfaRegistrationRequiredDetail": {},
+  "mfaTitle": "多要素認証",
+  "@mfaTitle": {},
+  "mfaTrustDevice": "このデバイスを信頼する",
+  "@mfaTrustDevice": {},
+  "mfaTrustDeviceDetail": "Skip multi-factor authentication on this device for a period of time",
+  "@mfaTrustDeviceDetail": {},
+  "mfaUnsupported": "None of the multi-factor authentication methods for this account are supported by the app. Login using the web interface instead.",
+  "@mfaUnsupported": {},
+  "mfaUseRecoveryCode": "Use a recovery code",
+  "@mfaUseRecoveryCode": {},
   "ok": "はい",
   "@ok": {
     "description": "OK"
@@ -40,6 +74,8 @@
   "@allocateAuto": {},
   "allocateAutoDetail": "Automatically allocate required stock items to this order",
   "@allocateAutoDetail": {},
+  "allocateAutoInProgress": "Auto-allocate task in progress",
+  "@allocateAutoInProgress": {},
   "allocateStock": "在庫の割り当て",
   "@allocateStock": {},
   "allocated": "割り当て",
@@ -136,6 +172,28 @@
   "@barcodeScanInItems": {},
   "barcodeScanLocation": "在庫場所をスキャン",
   "@barcodeScanLocation": {},
+  "barcodeScanLog": "Barcode Scan Log",
+  "@barcodeScanLog": {},
+  "barcodeScanLast": "Last Scan",
+  "@barcodeScanLast": {},
+  "barcodeScanLogClear": "Clear scan log",
+  "@barcodeScanLogClear": {},
+  "barcodeScanLogClearDetail": "Remove all entries from the barcode scan log?",
+  "@barcodeScanLogClearDetail": {},
+  "barcodeScanLogEmpty": "No barcodes scanned",
+  "@barcodeScanLogEmpty": {},
+  "barcodeScanContext": "Context",
+  "@barcodeScanContext": {},
+  "barcodeScanData": "Barcode Data",
+  "@barcodeScanData": {},
+  "barcodeScanFailed": "Failed",
+  "@barcodeScanFailed": {},
+  "barcodeScanSuccess": "Success",
+  "@barcodeScanSuccess": {},
+  "barcodeScanNoResponse": "No response received from server",
+  "@barcodeScanNoResponse": {},
+  "barcodeScanResponse": "Server Response",
+  "@barcodeScanResponse": {},
   "barcodeScanSingle": "シングルスキャンモード",
   "@barcodeScanSingle": {},
   "barcodeScanSingleDetail": "各スキャン後にバーコードスキャナを一時停止する",
@@ -310,6 +368,10 @@
   "@destination": {},
   "destroyed": "破壊",
   "@destroyed": {},
+  "copiedToClipboard": "Copied to clipboard",
+  "@copiedToClipboard": {},
+  "copyToClipboard": "Copy",
+  "@copyToClipboard": {},
   "details": "詳細",
   "@details": {
     "description": "details"
@@ -444,6 +506,8 @@
   "@history": {
     "description": "history"
   },
+  "historyDetail": "Display change history (audit log) information",
+  "@historyDetail": {},
   "hold": "Hold",
   "@hold": {},
   "holdOrder": "Hold Order",
@@ -756,12 +820,6 @@
   "@path": {},
   "pending": "Pending",
   "@pending": {},
-  "issued": "Issued",
-  "@issued": {},
-  "cancelled": "Cancelled",
-  "@cancelled": {},
-  "onHold": "On Hold",
-  "@onHold": {},
   "permissionAccountDenied": "操作を行う権限がありません",
   "@permissionAccountDenied": {},
   "permissionRequired": "権限が必要です",
@@ -784,6 +842,12 @@
   "@printLabelFailure": {},
   "printLabelSuccess": "ラベルをプリンタに送信しました",
   "@printLabelSuccess": {},
+  "printLabelInProgress": "Label printing in progress",
+  "@printLabelInProgress": {},
+  "printLabelTimeout": "Label printing timed out",
+  "@printLabelTimeout": {},
+  "printLabelWorkerNotRunning": "Label printing timed out: the server's background worker is not running",
+  "@printLabelWorkerNotRunning": {},
   "profile": "プロフィール",
   "@profile": {},
   "profileAdd": "サーバープロファイルを追加",
@@ -1032,6 +1096,12 @@
   "@sessionExpired": {},
   "sessionExpiredDetail": "Your session has expired. Please sign in again.",
   "@sessionExpiredDetail": {},
+  "sessionRemoveFailed": "Logout Incomplete",
+  "@sessionRemoveFailed": {},
+  "sessionRemoveFailedDetail": "The stored login session could not be removed from this device. Please try to log out again.",
+  "@sessionRemoveFailedDetail": {},
+  "sessionSaveFailed": "Login succeeded, but the session could not be saved on this device. Please try again.",
+  "@sessionSaveFailed": {},
   "serverCertificateError": "認証エラー",
   "@serverCertificateError": {},
   "serverCertificateInvalid": "サーバー HTTPS 証明書が無効です",
@@ -1128,6 +1198,14 @@
   "@stockItems": {},
   "stockItemCreate": "新しい在庫アイテム",
   "@stockItemCreate": {},
+  "stockItemsCreated": "{count} stock items created",
+  "@stockItemsCreated": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "stockItemCreateDetail": "この場所に新しい在庫アイテムを作成",
   "@stockItemCreateDetail": {},
   "stockItemDelete": "在庫アイテムを削除",
@@ -1138,10 +1216,6 @@
   "@stockItemDeleteFailure": {},
   "stockItemDeleteSuccess": "在庫アイテムを削除しました",
   "@stockItemDeleteSuccess": {},
-  "stockItemHistory": "在庫履歴",
-  "@stockItemHistory": {},
-  "stockItemHistoryDetail": "過去の在庫追跡情報を表示",
-  "@stockItemHistoryDetail": {},
   "stockItemTransferred": "在庫アイテムが転送されました",
   "@stockItemTransferred": {},
   "stockItemUpdated": "在庫アイテムが更新されました",
@@ -1238,12 +1312,6 @@
   },
   "toggleTorch": "Toggle Torch",
   "@toggleTorch": {},
-  "tokenError": "トークンエラー",
-  "@tokenError": {},
-  "tokenMissing": "トークンがありません",
-  "@tokenMissing": {},
-  "tokenMissingFromResponse": "アクセストークンが見つかりませんでした",
-  "@tokenMissingFromResponse": {},
   "totalPrice": "合計金額",
   "@totalPrice": {},
   "trackingNumber": "Tracking Number",
@@ -1294,8 +1362,6 @@
   "@unitPrice": {},
   "units": "単位",
   "@units": {},
-  "unknown": "Unknown",
-  "@unknown": {},
   "unknownResponse": "不明な応答",
   "@unknownResponse": {},
   "upload": "アップロード",
@@ -1365,5 +1431,59 @@
   "currency": "Currency",
   "@currency": {},
   "priceBreaks": "Price Breaks",
-  "@priceBreaks": {}
+  "@priceBreaks": {},
+  "appBuild": "Build",
+  "@appBuild": {
+    "description": "Application build number label (e.g. 1.2.3 - Build 45)"
+  },
+  "locationUnknown": "Unknown Location",
+  "@locationUnknown": {},
+  "partDetailMissing": "Missing part detail",
+  "@partDetailMissing": {},
+  "quantityExceedsMax": "Quantity must not exceed {max}",
+  "@quantityExceedsMax": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "reset": "Reset",
+  "@reset": {},
+  "serialNumberShort": "SN {serial}",
+  "@serialNumberShort": {
+    "description": "Abbreviated serial number",
+    "placeholders": {
+      "serial": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierPartMissing": "Supplier part not defined",
+  "@supplierPartMissing": {},
+  "unsupportedFieldType": "Unsupported field type: '{type}' for field '{field}'",
+  "@unsupportedFieldType": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "unsupportedModel": "Unsupported model",
+  "@unsupportedModel": {},
+  "unsupportedModelDetail": "Rendering not supported for model '{model}'",
+  "@unsupportedModelDetail": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "zoomIn": "Zoom In",
+  "@zoomIn": {},
+  "zoomOut": "Zoom Out",
+  "@zoomOut": {}
 }

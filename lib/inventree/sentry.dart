@@ -8,6 +8,7 @@ import "package:sentry_flutter/sentry_flutter.dart";
 
 import "package:inventree/api.dart";
 import "package:inventree/dsn.dart";
+import "package:inventree/inventree/redact.dart";
 import "package:inventree/preferences.dart";
 
 Future<Map<String, dynamic>> getDeviceInfo() async {
@@ -80,6 +81,31 @@ bool isInDebugMode() {
   return inDebugMode;
 }
 
+/*
+ * Reduce a URL to its API path, for inclusion in an error report.
+ * The server address (scheme, host, port and any sub-path before "/api/"),
+ * query string and fragment are all removed.
+ *
+ * e.g. "https://my.server.com/inventree/api/part/1/?search=abc" -> "/api/part/1/"
+ */
+String sentryUrlPath(String url) {
+  final Uri? uri = Uri.tryParse(url.trim());
+
+  if (uri == null) {
+    return "";
+  }
+
+  String path = uri.path;
+
+  final int idx = path.indexOf("/api/");
+
+  if (idx > 0) {
+    path = path.substring(idx);
+  }
+
+  return path;
+}
+
 Future<bool> sentryReportMessage(
   String message, {
   Map<String, String>? context,
@@ -109,7 +135,9 @@ Future<bool> sentryReportMessage(
     }
   }
 
-  print("Sending user message to Sentry: ${message}, ${context}");
+  print(
+    "Sending user message to Sentry: ${redactString(message)}, ${redactValue(context)}",
+  );
 
   if (isInDebugMode()) {
     print("----- In dev mode. Not sending message to Sentry.io -----");
@@ -162,7 +190,9 @@ Future<void> sentryReportError(
     return;
   }
 
-  print("----- Sentry Intercepted error: $error -----");
+  print(
+    "----- Sentry Intercepted error: ${redactString(error.toString())} -----",
+  );
   print(stackTrace);
 
   // Errors thrown in development mode are unlikely to be interesting. You can

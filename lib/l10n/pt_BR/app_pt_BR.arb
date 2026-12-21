@@ -4,6 +4,40 @@
   "@appTitle": {
     "description": "InvenTree application title string"
   },
+  "authFlowUnsupported": "O servidor exige uma etapa adicional de login que não é suportada pelo aplicativo",
+  "@authFlowUnsupported": {},
+  "authSessionConflict": "Uma sessão conflitante existia no servidor e foi removida. Tente novamente.",
+  "@authSessionConflict": {},
+  "csrfTokenMissing": "O servidor não forneceu um token CSRF",
+  "@csrfTokenMissing": {},
+  "insecureConnection": "Conexão insegura",
+  "@insecureConnection": {},
+  "insecureConnectionDetail": "Este servidor não usa HTTPS. Sua senha e sua sessão são enviadas sem criptografia.",
+  "@insecureConnectionDetail": {},
+  "mfaCode": "Código de autenticação",
+  "@mfaCode": {},
+  "mfaCodeEmpty": "O código não pode estar vazio",
+  "@mfaCodeEmpty": {},
+  "mfaEnterCode": "Informe o código do seu aplicativo autenticador",
+  "@mfaEnterCode": {},
+  "mfaEnterRecoveryCode": "Informe um dos seus códigos de recuperação",
+  "@mfaEnterRecoveryCode": {},
+  "mfaRecoveryCode": "Código de recuperação",
+  "@mfaRecoveryCode": {},
+  "mfaRegistrationRequired": "Autenticação multifator obrigatória",
+  "@mfaRegistrationRequired": {},
+  "mfaRegistrationRequiredDetail": "Este servidor exige autenticação multifator. Configure um autenticador pela interface web e faça login novamente.",
+  "@mfaRegistrationRequiredDetail": {},
+  "mfaTitle": "Autenticação multifator",
+  "@mfaTitle": {},
+  "mfaTrustDevice": "Confiar neste dispositivo",
+  "@mfaTrustDevice": {},
+  "mfaTrustDeviceDetail": "Dispensar a autenticação multifator neste dispositivo por um período",
+  "@mfaTrustDeviceDetail": {},
+  "mfaUnsupported": "Nenhum dos métodos de autenticação multifator desta conta é suportado pelo aplicativo. Faça login pela interface web.",
+  "@mfaUnsupported": {},
+  "mfaUseRecoveryCode": "Usar um código de recuperação",
+  "@mfaUseRecoveryCode": {},
   "ok": "OK",
   "@ok": {
     "description": "OK"
@@ -40,6 +74,8 @@
   "@allocateAuto": {},
   "allocateAutoDetail": "Alocar automaticamente os itens de estoque necessários para este pedido",
   "@allocateAutoDetail": {},
+  "allocateAutoInProgress": "Tarefa de alocação automática em andamento",
+  "@allocateAutoInProgress": {},
   "allocateStock": "Alocar estoque",
   "@allocateStock": {},
   "allocated": "Alocado",
@@ -136,6 +172,28 @@
   "@barcodeScanInItems": {},
   "barcodeScanLocation": "Ler local do estoque",
   "@barcodeScanLocation": {},
+  "barcodeScanLog": "Log de leituras de código de barras",
+  "@barcodeScanLog": {},
+  "barcodeScanLast": "Última leitura",
+  "@barcodeScanLast": {},
+  "barcodeScanLogClear": "Limpar log de leituras",
+  "@barcodeScanLogClear": {},
+  "barcodeScanLogClearDetail": "Remover todas as entradas do log de leituras de código de barras?",
+  "@barcodeScanLogClearDetail": {},
+  "barcodeScanLogEmpty": "Nenhum código de barras lido",
+  "@barcodeScanLogEmpty": {},
+  "barcodeScanContext": "Contexto",
+  "@barcodeScanContext": {},
+  "barcodeScanData": "Dados do código de barras",
+  "@barcodeScanData": {},
+  "barcodeScanFailed": "Falhou",
+  "@barcodeScanFailed": {},
+  "barcodeScanSuccess": "Sucesso",
+  "@barcodeScanSuccess": {},
+  "barcodeScanNoResponse": "Nenhuma resposta recebida do servidor",
+  "@barcodeScanNoResponse": {},
+  "barcodeScanResponse": "Resposta do servidor",
+  "@barcodeScanResponse": {},
   "barcodeScanSingle": "Modo de leitura individual",
   "@barcodeScanSingle": {},
   "barcodeScanSingleDetail": "Pausar leitor de código de barras após cada leitura",
@@ -310,6 +368,10 @@
   "@destination": {},
   "destroyed": "Destruído",
   "@destroyed": {},
+  "copiedToClipboard": "Copiado para a área de transferência",
+  "@copiedToClipboard": {},
+  "copyToClipboard": "Copiar",
+  "@copyToClipboard": {},
   "details": "Detalhes",
   "@details": {
     "description": "details"
@@ -444,6 +506,8 @@
   "@history": {
     "description": "history"
   },
+  "historyDetail": "Exibir informações do histórico de alterações (log de auditoria)",
+  "@historyDetail": {},
   "hold": "Em espera",
   "@hold": {},
   "holdOrder": "Reter pedido",
@@ -756,12 +820,6 @@
   "@path": {},
   "pending": "Pendente",
   "@pending": {},
-  "issued": "Emitido",
-  "@issued": {},
-  "cancelled": "Cancelado",
-  "@cancelled": {},
-  "onHold": "Em espera",
-  "@onHold": {},
   "permissionAccountDenied": "Sua conta não possui as permissões necessárias para realizar esta ação",
   "@permissionAccountDenied": {},
   "permissionRequired": "Permissão necessária",
@@ -784,6 +842,12 @@
   "@printLabelFailure": {},
   "printLabelSuccess": "Etiqueta enviada à impressora",
   "@printLabelSuccess": {},
+  "printLabelInProgress": "Impressão de etiquetas em andamento",
+  "@printLabelInProgress": {},
+  "printLabelTimeout": "A impressão de etiquetas excedeu o tempo limite",
+  "@printLabelTimeout": {},
+  "printLabelWorkerNotRunning": "A impressão de etiquetas excedeu o tempo limite: o worker em segundo plano do servidor não está em execução",
+  "@printLabelWorkerNotRunning": {},
   "profile": "Perfil",
   "@profile": {},
   "profileAdd": "Adicionar perfil do servidor",
@@ -1032,6 +1096,12 @@
   "@sessionExpired": {},
   "sessionExpiredDetail": "Sua sessão expirou. Faça login novamente.",
   "@sessionExpiredDetail": {},
+  "sessionRemoveFailed": "Logout incompleto",
+  "@sessionRemoveFailed": {},
+  "sessionRemoveFailedDetail": "A sessão de login armazenada não pôde ser removida deste dispositivo. Tente sair novamente.",
+  "@sessionRemoveFailedDetail": {},
+  "sessionSaveFailed": "O login foi bem-sucedido, mas a sessão não pôde ser salva neste dispositivo. Tente novamente.",
+  "@sessionSaveFailed": {},
   "serverCertificateError": "Erro de certificação",
   "@serverCertificateError": {},
   "serverCertificateInvalid": "Certificado HTTPS do servidor é inválido",
@@ -1128,6 +1198,14 @@
   "@stockItems": {},
   "stockItemCreate": "Novo item de estoque",
   "@stockItemCreate": {},
+  "stockItemsCreated": "{count} itens de estoque criados",
+  "@stockItemsCreated": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "stockItemCreateDetail": "Criar item de estoque neste local",
   "@stockItemCreateDetail": {},
   "stockItemDelete": "Excluir item de estoque",
@@ -1138,10 +1216,6 @@
   "@stockItemDeleteFailure": {},
   "stockItemDeleteSuccess": "Item de estoque excluído",
   "@stockItemDeleteSuccess": {},
-  "stockItemHistory": "Histórico de estoque",
-  "@stockItemHistory": {},
-  "stockItemHistoryDetail": "Exibir informações históricas de rastreamento de estoque",
-  "@stockItemHistoryDetail": {},
   "stockItemTransferred": "Item de estoque transferido",
   "@stockItemTransferred": {},
   "stockItemUpdated": "Item de estoque atualizado",
@@ -1238,12 +1312,6 @@
   },
   "toggleTorch": "Lig/Desl. lanterna",
   "@toggleTorch": {},
-  "tokenError": "Error de token",
-  "@tokenError": {},
-  "tokenMissing": "Token indisponível",
-  "@tokenMissing": {},
-  "tokenMissingFromResponse": "Token indisponível na resposta",
-  "@tokenMissingFromResponse": {},
   "totalPrice": "Preço total",
   "@totalPrice": {},
   "trackingNumber": "Número de rastreio",
@@ -1294,8 +1362,6 @@
   "@unitPrice": {},
   "units": "Unidades",
   "@units": {},
-  "unknown": "Desconhecido",
-  "@unknown": {},
   "unknownResponse": "Reposta invalida",
   "@unknownResponse": {},
   "upload": "Subir",
@@ -1365,5 +1431,59 @@
   "currency": "Moeda",
   "@currency": {},
   "priceBreaks": "Quebra de preço",
-  "@priceBreaks": {}
+  "@priceBreaks": {},
+  "appBuild": "Build",
+  "@appBuild": {
+    "description": "Application build number label (e.g. 1.2.3 - Build 45)"
+  },
+  "locationUnknown": "Local desconhecido",
+  "@locationUnknown": {},
+  "partDetailMissing": "Detalhe da peça ausente",
+  "@partDetailMissing": {},
+  "quantityExceedsMax": "A quantidade não deve exceder {max}",
+  "@quantityExceedsMax": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "reset": "Redefinir",
+  "@reset": {},
+  "serialNumberShort": "N/S {serial}",
+  "@serialNumberShort": {
+    "description": "Abbreviated serial number",
+    "placeholders": {
+      "serial": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierPartMissing": "Peça de fornecedor não definida",
+  "@supplierPartMissing": {},
+  "unsupportedFieldType": "Tipo de campo não suportado: '{type}' para o campo '{field}'",
+  "@unsupportedFieldType": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "unsupportedModel": "Modelo não suportado",
+  "@unsupportedModel": {},
+  "unsupportedModelDetail": "Renderização não suportada para o modelo '{model}'",
+  "@unsupportedModelDetail": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "zoomIn": "Aumentar zoom",
+  "@zoomIn": {},
+  "zoomOut": "Diminuir zoom",
+  "@zoomOut": {}
 }

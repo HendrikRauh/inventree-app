@@ -4,6 +4,40 @@
   "@appTitle": {
     "description": "InvenTree application title string"
   },
+  "authFlowUnsupported": "The server requires an additional login step which is not supported by the app",
+  "@authFlowUnsupported": {},
+  "authSessionConflict": "A conflicting session existed on the server and has been cleared. Please try again.",
+  "@authSessionConflict": {},
+  "csrfTokenMissing": "Server did not provide a CSRF token",
+  "@csrfTokenMissing": {},
+  "insecureConnection": "Insecure Connection",
+  "@insecureConnection": {},
+  "insecureConnectionDetail": "This server does not use HTTPS. Your password and session are sent without encryption.",
+  "@insecureConnectionDetail": {},
+  "mfaCode": "Authentication Code",
+  "@mfaCode": {},
+  "mfaCodeEmpty": "Code cannot be empty",
+  "@mfaCodeEmpty": {},
+  "mfaEnterCode": "Enter the code from your authenticator app",
+  "@mfaEnterCode": {},
+  "mfaEnterRecoveryCode": "Enter one of your recovery codes",
+  "@mfaEnterRecoveryCode": {},
+  "mfaRecoveryCode": "Recovery Code",
+  "@mfaRecoveryCode": {},
+  "mfaRegistrationRequired": "Multi-Factor Authentication Required",
+  "@mfaRegistrationRequired": {},
+  "mfaRegistrationRequiredDetail": "This server requires multi-factor authentication. Set up an authenticator using the web interface, then login again.",
+  "@mfaRegistrationRequiredDetail": {},
+  "mfaTitle": "Multi-Factor Authentication",
+  "@mfaTitle": {},
+  "mfaTrustDevice": "Trust this device",
+  "@mfaTrustDevice": {},
+  "mfaTrustDeviceDetail": "Skip multi-factor authentication on this device for a period of time",
+  "@mfaTrustDeviceDetail": {},
+  "mfaUnsupported": "None of the multi-factor authentication methods for this account are supported by the app. Login using the web interface instead.",
+  "@mfaUnsupported": {},
+  "mfaUseRecoveryCode": "Use a recovery code",
+  "@mfaUseRecoveryCode": {},
   "ok": "D'acord",
   "@ok": {
     "description": "OK"
@@ -40,6 +74,8 @@
   "@allocateAuto": {},
   "allocateAutoDetail": "Assigna automàticament els articles d'estoc necessaris a aquesta comanda",
   "@allocateAutoDetail": {},
+  "allocateAutoInProgress": "Auto-allocate task in progress",
+  "@allocateAutoInProgress": {},
   "allocateStock": "Assigna estoc",
   "@allocateStock": {},
   "allocated": "Assignat",
@@ -136,6 +172,28 @@
   "@barcodeScanInItems": {},
   "barcodeScanLocation": "Escaneja la ubicació d'estoc",
   "@barcodeScanLocation": {},
+  "barcodeScanLog": "Barcode Scan Log",
+  "@barcodeScanLog": {},
+  "barcodeScanLast": "Last Scan",
+  "@barcodeScanLast": {},
+  "barcodeScanLogClear": "Clear scan log",
+  "@barcodeScanLogClear": {},
+  "barcodeScanLogClearDetail": "Remove all entries from the barcode scan log?",
+  "@barcodeScanLogClearDetail": {},
+  "barcodeScanLogEmpty": "No barcodes scanned",
+  "@barcodeScanLogEmpty": {},
+  "barcodeScanContext": "Context",
+  "@barcodeScanContext": {},
+  "barcodeScanData": "Barcode Data",
+  "@barcodeScanData": {},
+  "barcodeScanFailed": "Failed",
+  "@barcodeScanFailed": {},
+  "barcodeScanSuccess": "Success",
+  "@barcodeScanSuccess": {},
+  "barcodeScanNoResponse": "No response received from server",
+  "@barcodeScanNoResponse": {},
+  "barcodeScanResponse": "Server Response",
+  "@barcodeScanResponse": {},
   "barcodeScanSingle": "Mode d'escaneig únic",
   "@barcodeScanSingle": {},
   "barcodeScanSingleDetail": "Posa en pausa l'escàner de codis de barres després de cada escaneig",
@@ -310,6 +368,10 @@
   "@destination": {},
   "destroyed": "Destruït",
   "@destroyed": {},
+  "copiedToClipboard": "Copied to clipboard",
+  "@copiedToClipboard": {},
+  "copyToClipboard": "Copy",
+  "@copyToClipboard": {},
   "details": "Detalls",
   "@details": {
     "description": "details"
@@ -444,6 +506,8 @@
   "@history": {
     "description": "history"
   },
+  "historyDetail": "Display change history (audit log) information",
+  "@historyDetail": {},
   "hold": "Posa en espera",
   "@hold": {},
   "holdOrder": "Posa la comanda en espera",
@@ -756,12 +820,6 @@
   "@path": {},
   "pending": "Pendent",
   "@pending": {},
-  "issued": "Emès",
-  "@issued": {},
-  "cancelled": "Cancel·lat",
-  "@cancelled": {},
-  "onHold": "En espera",
-  "@onHold": {},
   "permissionAccountDenied": "El vostre compte no té els permisos necessaris per a fer aquesta acció",
   "@permissionAccountDenied": {},
   "permissionRequired": "Permís necessari",
@@ -784,6 +842,12 @@
   "@printLabelFailure": {},
   "printLabelSuccess": "Etiqueta enviada a la impressora",
   "@printLabelSuccess": {},
+  "printLabelInProgress": "Label printing in progress",
+  "@printLabelInProgress": {},
+  "printLabelTimeout": "Label printing timed out",
+  "@printLabelTimeout": {},
+  "printLabelWorkerNotRunning": "Label printing timed out: the server's background worker is not running",
+  "@printLabelWorkerNotRunning": {},
   "profile": "Perfil",
   "@profile": {},
   "profileAdd": "Afegeix un perfil de servidor",
@@ -1032,6 +1096,12 @@
   "@sessionExpired": {},
   "sessionExpiredDetail": "La sessió ha caducat. Inicieu la sessió de nou.",
   "@sessionExpiredDetail": {},
+  "sessionRemoveFailed": "Logout Incomplete",
+  "@sessionRemoveFailed": {},
+  "sessionRemoveFailedDetail": "The stored login session could not be removed from this device. Please try to log out again.",
+  "@sessionRemoveFailedDetail": {},
+  "sessionSaveFailed": "Login succeeded, but the session could not be saved on this device. Please try again.",
+  "@sessionSaveFailed": {},
   "serverCertificateError": "Error de certificat",
   "@serverCertificateError": {},
   "serverCertificateInvalid": "El certificat HTTPS del servidor no és vàlid",
@@ -1128,6 +1198,14 @@
   "@stockItems": {},
   "stockItemCreate": "Article d'estoc nou",
   "@stockItemCreate": {},
+  "stockItemsCreated": "{count} stock items created",
+  "@stockItemsCreated": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "stockItemCreateDetail": "Crea un article d'estoc nou en aquesta ubicació",
   "@stockItemCreateDetail": {},
   "stockItemDelete": "Suprimeix l'article d'estoc",
@@ -1138,10 +1216,6 @@
   "@stockItemDeleteFailure": {},
   "stockItemDeleteSuccess": "Article d'estoc suprimit",
   "@stockItemDeleteSuccess": {},
-  "stockItemHistory": "Historial d'estoc",
-  "@stockItemHistory": {},
-  "stockItemHistoryDetail": "Mostra l'historial de seguiment de l'estoc",
-  "@stockItemHistoryDetail": {},
   "stockItemTransferred": "Article d'estoc transferit",
   "@stockItemTransferred": {},
   "stockItemUpdated": "Article d'estoc actualitzat",
@@ -1238,12 +1312,6 @@
   },
   "toggleTorch": "Commuta la llanterna",
   "@toggleTorch": {},
-  "tokenError": "Error de token",
-  "@tokenError": {},
-  "tokenMissing": "Falta el token",
-  "@tokenMissing": {},
-  "tokenMissingFromResponse": "Falta el token d'accés a la resposta",
-  "@tokenMissingFromResponse": {},
   "totalPrice": "Preu total",
   "@totalPrice": {},
   "trackingNumber": "Número de seguiment",
@@ -1294,8 +1362,6 @@
   "@unitPrice": {},
   "units": "Unitats",
   "@units": {},
-  "unknown": "Desconegut",
-  "@unknown": {},
   "unknownResponse": "Resposta desconeguda",
   "@unknownResponse": {},
   "upload": "Puja",
@@ -1365,5 +1431,59 @@
   "currency": "Moneda",
   "@currency": {},
   "priceBreaks": "Escales de preus",
-  "@priceBreaks": {}
+  "@priceBreaks": {},
+  "appBuild": "Build",
+  "@appBuild": {
+    "description": "Application build number label (e.g. 1.2.3 - Build 45)"
+  },
+  "locationUnknown": "Unknown Location",
+  "@locationUnknown": {},
+  "partDetailMissing": "Missing part detail",
+  "@partDetailMissing": {},
+  "quantityExceedsMax": "Quantity must not exceed {max}",
+  "@quantityExceedsMax": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "reset": "Reset",
+  "@reset": {},
+  "serialNumberShort": "SN {serial}",
+  "@serialNumberShort": {
+    "description": "Abbreviated serial number",
+    "placeholders": {
+      "serial": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierPartMissing": "Supplier part not defined",
+  "@supplierPartMissing": {},
+  "unsupportedFieldType": "Unsupported field type: '{type}' for field '{field}'",
+  "@unsupportedFieldType": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "unsupportedModel": "Unsupported model",
+  "@unsupportedModel": {},
+  "unsupportedModelDetail": "Rendering not supported for model '{model}'",
+  "@unsupportedModelDetail": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "zoomIn": "Zoom In",
+  "@zoomIn": {},
+  "zoomOut": "Zoom Out",
+  "@zoomOut": {}
 }
