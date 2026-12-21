@@ -15,6 +15,7 @@ on:
   push:
     tags:
       - 'v*'
+      - '[0-9]*'
   workflow_dispatch:
     inputs:
       tag:
@@ -52,7 +53,7 @@ jobs:
           [ -n "$token" ] || { echo "Forgejo token is unavailable" >&2; exit 1; }
           curl -fsSL \
             -H "Authorization: token ${token}" \
-            "${GITHUB_SERVER_URL%/}/${GITHUB_REPOSITORY}/archive/${tag}.tar.gz" \
+            "${GITHUB_API_URL%/}/repos/${GITHUB_REPOSITORY}/archive/${tag}.tar.gz" \
             -o /tmp/source.tar.gz
           tar -xzf /tmp/source.tar.gz --strip-components=1
           rm -f /tmp/source.tar.gz
